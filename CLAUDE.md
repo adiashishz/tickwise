@@ -12,7 +12,7 @@ This repo is a learn-and-build project. Read `PLAN.md` first; it is the source o
 
 - Explain in plain, everyday language with a small example first. Introduce a technical term only after the idea it names is clear.
 - Keep explanations short. One idea at a time.
-- At the end of each day's work, ask two or three questions to check understanding before moving on.
+- Build first, learn alongside (from 4 Dec 2026). Do not hold up the build waiting for answers in chat. After each lesson-worthy step, write a numbered Markdown lesson to `~/Documents/tickwise/` (e.g. `01-day1-candles-volume-splits.md`): the lesson, what we found in our own data, and two or three check-questions with answers. Aditya reads it later and brings questions back, or says "proceed".
 - If his approach is wrong, say so directly and explain why.
 
 ## Project rules
@@ -23,6 +23,7 @@ This repo is a learn-and-build project. Read `PLAN.md` first; it is the source o
 - No real orders, ever. No public hosting of market data.
 - Keep the TradingView attribution logo visible on the chart.
 - Results go in the README as they are, good or bad.
+- Before building or changing any UI, read `DESIGN.md` and follow its layout, colours, type, and component rules. If a design decision changes, update `DESIGN.md` in the same commit.
 
 ## Keeping progress in sync
 
