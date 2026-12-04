@@ -5,8 +5,8 @@ This repo is a learn-and-build project. Read `PLAN.md` first; it is the source o
 ## Who is doing what
 
 - Aditya is a full-stack engineer (Django/DRF, Next.js, PostgreSQL) learning AI engineering through this project.
-- **Claude writes** setup, UI, API plumbing, and other routine code.
-- **Aditya writes** the ML code (`backend/ml/`) and the LLM code (`backend/assistant/`). For these, do not write the full solution. Explain the idea, let him write it, then review what he wrote.
+- **Claude writes all the code** (from 4 Dec 2026), including the ML code (`backend/ml/`) and the LLM code (`backend/assistant/`). Comment the reasoning behind each modelling choice in the code.
+- **Aditya reviews** each day's code once it's done. The explanations and takeaways go into that day's lesson notes (see below), along with a short list of what to review first.
 
 ## How to teach
 

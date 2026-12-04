@@ -1,0 +1,31 @@
+{
+  "data": {
+    "split_date": "2025-11-19",
+    "train_rows": 46845,
+    "train_dates": [
+      "2021-12-21",
+      "2025-11-17"
+    ],
+    "test_rows": 12350,
+    "test_dates": [
+      "2025-11-19",
+      "2026-11-19"
+    ],
+    "yes_share_train": 0.3917,
+    "yes_share_test": 0.4037
+  },
+  "baselines": {
+    "Always \"no\"": {
+      "accuracy": 0.5963,
+      "precision": 0.0,
+      "recall": 0.0,
+      "yes_rate": 0.0
+    },
+    "Tomorrow like today": {
+      "accuracy": 0.5339,
+      "precision": 0.4227,
+      "recall": 0.4224,
+      "yes_rate": 0.4034
+    }
+  }
+}

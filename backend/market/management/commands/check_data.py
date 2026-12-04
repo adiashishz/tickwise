@@ -5,11 +5,30 @@
 
 A "trading day" is any date on which at least 80% of loaded stocks have a candle.
 A "gap" is a trading day, between a stock's first candle and the last trading day,
-on which that stock has no candle.
+on which that stock has no candle. Gaps listed in market/corrections.KNOWN_MISSING
+(Yahoo has no trades for that stock-day) are reported as "known", not as failures.
 """
 
 from django.core.management.base import BaseCommand
 from django.db import connection
+
+from market.corrections import KNOWN_MISSING
+
+GAP_LIST_SQL = """
+WITH loaded AS (SELECT COUNT(DISTINCT stock_id) AS n FROM candles),
+trading_days AS (
+    SELECT date FROM candles GROUP BY date
+    HAVING COUNT(*) >= 0.8 * (SELECT n FROM loaded)
+),
+per_stock AS (SELECT stock_id, MIN(date) AS first FROM candles GROUP BY stock_id)
+SELECT s.symbol, t.date
+FROM per_stock p
+JOIN stocks s ON s.id = p.stock_id
+JOIN trading_days t ON t.date >= p.first AND t.date <= (SELECT MAX(date) FROM trading_days)
+LEFT JOIN candles c ON c.stock_id = p.stock_id AND c.date = t.date
+WHERE c.id IS NULL
+ORDER BY s.symbol, t.date
+"""
 
 SUMMARY_SQL = """
 WITH loaded AS (
@@ -74,24 +93,40 @@ class Command(BaseCommand):
             rows = cur.fetchall()
             cur.execute(JUMPS_SQL, [jump])
             jumps = cur.fetchall()
+            cur.execute(GAP_LIST_SQL)
+            gap_list = cur.fetchall()
 
-        header = f'{"symbol":<12}{"rows":>6}  {"start":<11} {"last":<11}{"gaps":>6}{"dupes":>7}'
+        known = {}
+        new_gaps = []
+        for symbol, d in gap_list:
+            if (symbol, d) in KNOWN_MISSING:
+                known[symbol] = known.get(symbol, 0) + 1
+            else:
+                new_gaps.append((symbol, d))
+
+        header = (f'{"symbol":<12}{"rows":>6}  {"start":<11} {"last":<11}'
+                  f'{"gaps":>6}{"known":>7}{"dupes":>7}')
         self.stdout.write(header)
         self.stdout.write('-' * len(header))
         for symbol, n, first, last, gaps, dupes in rows:
-            line = f'{symbol:<12}{n:>6}  {first or "-"!s:<11} {last or "-"!s:<11}{gaps:>6}{dupes:>7}'
-            bad = n == 0 or gaps or dupes
+            k = known.get(symbol, 0)
+            line = (f'{symbol:<12}{n:>6}  {first or "-"!s:<11} {last or "-"!s:<11}'
+                    f'{gaps - k:>6}{k:>7}{dupes:>7}')
+            bad = n == 0 or gaps - k or dupes
             self.stdout.write(self.style.WARNING(line) if bad else line)
 
         total_rows = sum(r[1] for r in rows)
-        total_gaps = sum(r[4] for r in rows)
+        total_gaps = len(new_gaps)
+        total_known = sum(known.values())
         total_dupes = sum(r[5] for r in rows)
         empty = [r[0] for r in rows if r[1] == 0]
         self.stdout.write('-' * len(header))
-        self.stdout.write(f'{len(rows)} stocks, {total_rows} candles, '
-                          f'{total_gaps} gaps, {total_dupes} duplicates')
+        self.stdout.write(f'{len(rows)} stocks, {total_rows} candles, {total_gaps} gaps, '
+                          f'{total_known} known missing days, {total_dupes} duplicates')
         if empty:
             self.stdout.write(self.style.WARNING(f'No candles: {", ".join(empty)}'))
+        for symbol, d in new_gaps[:30]:
+            self.stdout.write(self.style.WARNING(f'  gap: {symbol} {d}'))
 
         self.stdout.write(f'\nOne-day moves over {jump:.0%} (possible uncorrected splits):')
         if not jumps:
