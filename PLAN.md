@@ -175,11 +175,11 @@ Each day is about 2 hours: a short lesson, then building.
 
 ### Day 1: Setup and data
 - Lesson: how to read a candle; what volume tells you; what a split does to a price chart
-- [ ] Repo, Django project, PostgreSQL running, `.gitignore` covering `data/`
-- [ ] Load the official Nifty 50 list into `stocks`
-- [ ] One batched download of five years of daily prices, saved to `data/` first, then loaded into `candles`
-- [ ] Spot-check two or three known splits to confirm prices are corrected
-- [ ] If the download is blocked or wrong, switch to fallback 1 before doing anything else
+- [x] Repo, Django project, PostgreSQL running, `.gitignore` covering `data/`
+- [x] Load the official Nifty 50 list into `stocks`
+- [x] One batched download of five years of daily prices, saved to `data/` first, then loaded into `candles`
+- [x] Spot-check two or three known splits to confirm prices are corrected
+- [x] If the download is blocked or wrong, switch to fallback 1 before doing anything else (not needed: yfinance worked first try)
 - **Done when:** a query shows each stock's row count and start date, with no gaps or duplicates
 
 ### Day 2: Terminal screen
