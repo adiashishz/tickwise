@@ -25,6 +25,32 @@ export type CandleResponse = {
   candles: Candle[];
 };
 
+export type ModelSummary = {
+  version: string;
+  kind: string;
+  trained_through: string;
+  test_from: string;
+  test_to: string;
+  test_yes_share: number;
+  auc: number;
+  dumb_auc: number;
+  precision_at_same_rate: number;
+  dumb_precision: number;
+  levels_on_test: { level: number; label: string; share_of_days: number; big_move_rate: number | null }[];
+};
+
+export type PredictionRow = {
+  symbol: string;
+  as_of: string; // the call is for the next trading day after this
+  probability: number;
+  level: 0 | 1 | 2 | 3;
+  label: string;
+  usual_move: number | null;
+  inputs: { key: string; label: string; value: number }[];
+};
+
+export type PredictionsResponse = { model: ModelSummary | null; predictions: PredictionRow[] };
+
 async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`${url} → ${res.status}`);
@@ -33,5 +59,8 @@ async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
 
 export const fetchStocks = (signal?: AbortSignal) => getJson<StockRow[]>("/api/stocks", signal);
 
-export const fetchCandles = (symbol: string, signal?: AbortSignal) =>
+export const fetchPredictions = (signal?: AbortSignal) =>
+  getJson<PredictionsResponse>("/api/predictions", signal);
+
+export const fetchCandles =(symbol: string, signal?: AbortSignal) =>
   getJson<CandleResponse>(`/api/candles?symbol=${encodeURIComponent(symbol)}`, signal);

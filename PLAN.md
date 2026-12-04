@@ -198,9 +198,9 @@ Each day is about 2 hours: a short lesson, then building.
 
 ### Day 4: Train and test
 - Lesson: learning vs. testing; how a model "cheats" by seeing the future
-- [ ] Train logistic regression, then random forest
-- [ ] Test on the final year, compare with dumb guesses
-- [ ] Save the model; `/api/predictions`; badge on the terminal
+- [x] Train logistic regression, then random forest
+- [x] Test on the final year, compare with dumb guesses
+- [x] Save the model; `/api/predictions`; badge on the terminal
 - **Done when:** results table exists and the terminal shows a prediction per stock
 
 ### Day 5: Chat box, part 1

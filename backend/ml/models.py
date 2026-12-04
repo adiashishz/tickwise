@@ -41,3 +41,25 @@ class Feature(models.Model):
 
     def __str__(self):
         return f'{self.stock.symbol} {self.date}'
+
+
+class Prediction(models.Model):
+    """What the model said about the trading day AFTER `date`, kept so it can be checked later."""
+
+    stock = models.ForeignKey(Stock, on_delete=models.CASCADE, related_name='predictions')
+    date = models.DateField()  # the day whose close the call was made at
+    probability = models.FloatField()  # chance tomorrow's move beats the usual move
+    level = models.SmallIntegerField()  # 0 quiet, 1 small chance, 2 possible, 3 likely
+    model_version = models.CharField(max_length=20)
+    created_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = 'predictions'
+        ordering = ['stock', '-date']
+        constraints = [
+            models.UniqueConstraint(fields=['stock', 'date', 'model_version'],
+                                    name='prediction_unique_stock_date_version'),
+        ]
+
+    def __str__(self):
+        return f'{self.stock.symbol} {self.date} p={self.probability:.2f} ({self.model_version})'

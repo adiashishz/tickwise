@@ -12,7 +12,7 @@ This repo is a learn-and-build project. Read `PLAN.md` first; it is the source o
 
 - Explain in plain, everyday language with a small example first. Introduce a technical term only after the idea it names is clear.
 - Keep explanations short. One idea at a time.
-- Build first, learn alongside (from 4 Dec 2026). Do not hold up the build waiting for answers in chat. After each lesson-worthy step, write a numbered Markdown lesson to `~/Documents/tickwise/` (e.g. `01-day1-candles-volume-splits.md`): the lesson, what we found in our own data, and two or three check-questions with answers. Aditya reads it later and brings questions back, or says "proceed".
+- Build first, learn alongside (from 4 Dec 2026). Do not hold up the build waiting for answers in chat. After each lesson-worthy step, add a new "Lesson N (Day N)" section, with a contents entry, to the single notes file `~/Documents/tickwise/tickwise-lessons.md`: the lesson, what we found in our own data, what to review in the code, and two or three check-questions with answers. Aditya reads it later and brings questions back, or says "proceed".
 - If his approach is wrong, say so directly and explain why.
 
 ## Project rules

@@ -2,9 +2,18 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import ModelCard from "@/components/ModelCard";
 import PriceChart, { type Range } from "@/components/PriceChart";
 import Watchlist, { type Filter } from "@/components/Watchlist";
-import { fetchCandles, fetchStocks, type Candle, type CandleResponse, type StockRow } from "@/lib/api";
+import {
+  fetchCandles,
+  fetchPredictions,
+  fetchStocks,
+  type Candle,
+  type CandleResponse,
+  type PredictionsResponse,
+  type StockRow,
+} from "@/lib/api";
 import { fmtChange, fmtDate, fmtPrice, fmtVolume } from "@/lib/format";
 
 const RANGES: Range[] = ["1M", "3M", "6M", "1Y", "5Y"];
@@ -39,6 +48,7 @@ export default function Terminal() {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [preds, setPreds] = useState<PredictionsResponse | null>(null);
   const commandRef = useRef<HTMLInputElement>(null);
 
   // Watchlist, once.
@@ -52,8 +62,17 @@ export default function Terminal() {
       .catch((e) => {
         if (!ac.signal.aborted) setError(`Could not load the watchlist. Is the Django API running? (${e.message})`);
       });
+    // Model calls are optional: the terminal still works if the model hasn't been trained yet.
+    fetchPredictions(ac.signal)
+      .then(setPreds)
+      .catch(() => {});
     return () => ac.abort();
   }, []);
+
+  const predBySymbol = useMemo(
+    () => Object.fromEntries((preds?.predictions ?? []).map((p) => [p.symbol, p])),
+    [preds],
+  );
 
   // Candles, whenever the selected stock changes.
   useEffect(() => {
@@ -226,12 +245,19 @@ export default function Terminal() {
           </dl>
         </section>
 
-        <Watchlist rows={visible} selected={selected} onSelect={setSelected} filter={filter} onFilter={setFilter} />
+        <Watchlist
+          rows={visible}
+          predictions={predBySymbol}
+          selected={selected}
+          onSelect={setSelected}
+          filter={filter}
+          onFilter={setFilter}
+        />
 
         <aside className="panel ai-panel" aria-label="Model and assistant">
           <section className="ai-block">
-            <h2 className="label">Model · Tomorrow</h2>
-            <p className="placeholder">The model&apos;s call for each stock appears here from Day 4.</p>
+            <h2 className="label">Model · Next trading day</h2>
+            <ModelCard pred={selected ? (predBySymbol[selected] ?? null) : null} model={preds?.model ?? null} />
           </section>
           <section className="ai-block">
             <h2 className="label">Ask the data</h2>
