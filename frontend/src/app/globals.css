@@ -1,0 +1,529 @@
+/* Tickwise: tokens and layout from DESIGN.md (direction D, three-panel light). */
+
+:root {
+  --ground: #f3f5f7;
+  --panel: #ffffff;
+  --hairline: #d9dee5;
+  --border: #c9d0da;
+  --soft: #eef1f4;
+  --text: #12161c;
+  --text-2: #3a4352;
+  --muted: #5b6676;
+  --ai: #4338ca;
+  --ai-tint: #eef0ff;
+  --ai-tint-border: #c7cbf5;
+  --up: #0b7a75;
+  --down: #c2410c;
+
+  --left: 280px;
+  --right: 340px;
+  --radius: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ai);
+  outline-offset: -2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.num {
+  text-align: right;
+}
+
+.dir-up {
+  color: var(--up);
+}
+
+.dir-down {
+  color: var(--down);
+}
+
+.dir-flat {
+  color: var(--muted);
+}
+
+kbd {
+  font: inherit;
+  font-size: 11px;
+  min-width: 20px;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Frame ---------- */
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 600px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  width: calc(var(--left) - 32px);
+  flex-shrink: 0;
+}
+
+.command {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.command:focus-within {
+  border-color: var(--ai);
+}
+
+.command .prompt {
+  color: var(--ai);
+  font-weight: 700;
+}
+
+.command input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.command input::placeholder {
+  color: var(--muted);
+}
+
+.index-name {
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.asof {
+  color: var(--muted);
+}
+
+.command-note {
+  padding: 6px 16px;
+  background: var(--ai-tint);
+  border-bottom: 1px solid var(--ai-tint-border);
+  color: var(--ai);
+}
+
+/* ---------- Three panels ---------- */
+
+.panels {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr) var(--right);
+  grid-template-areas: "watch chart ai";
+}
+
+.panel {
+  background: var(--panel);
+  min-height: 0;
+}
+
+.watchlist {
+  grid-area: watch;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--hairline);
+}
+
+.chart-panel {
+  grid-area: chart;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+}
+
+.ai-panel {
+  grid-area: ai;
+  border-left: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 12px 8px;
+}
+
+/* ---------- Watchlist ---------- */
+
+.chips {
+  display: flex;
+  gap: 4px;
+}
+
+.chip {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ai-tint);
+  border-color: var(--ai-tint-border);
+  color: var(--ai);
+  font-weight: 600;
+}
+
+.wl-cols,
+.wl-row {
+  display: grid;
+  grid-template-columns: 1fr 84px 76px;
+  gap: 8px;
+  align-items: center;
+  padding: 0 12px 0 14px;
+}
+
+.wl-cols {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.wl-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.wl-row {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-bottom: 1px solid var(--soft);
+  border-left: 2px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wl-row:hover {
+  background: var(--ground);
+}
+
+.wl-row[aria-current="true"] {
+  background: var(--ai-tint);
+  border-left-color: var(--ai);
+}
+
+.wl-sym {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wl-empty {
+  padding: 16px 14px;
+  color: var(--muted);
+}
+
+/* ---------- Chart panel ---------- */
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.chart-title h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.company {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-left: 6px;
+}
+
+.price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.price {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.change {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ranges {
+  display: flex;
+  gap: 4px;
+}
+
+.range {
+  min-width: 44px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text-2);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.range[aria-pressed="true"] {
+  background: var(--ai);
+  border-color: var(--ai);
+  color: #fff;
+}
+
+.chart-wrap {
+  flex: 1;
+  min-height: 320px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.chart-wrap[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+}
+
+.stats > div {
+  padding: 8px 12px;
+}
+
+.stats > div + div {
+  border-left: 1px solid var(--soft);
+}
+
+.stats dt {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.stats dd {
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.stats .sub {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.error {
+  padding: 8px 12px;
+  border: 1px solid var(--down);
+  border-radius: var(--radius);
+  color: var(--down);
+}
+
+/* ---------- AI panel (Days 4 and 5) ---------- */
+
+.ai-block {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-block + .ai-block {
+  border-top: 1px solid var(--hairline);
+  flex: 1;
+}
+
+.placeholder {
+  color: var(--muted);
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+/* ---------- Status bar ---------- */
+
+.statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  align-items: center;
+  padding: 6px 16px;
+  background: var(--panel);
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.statusbar .keys {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.statusbar a {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+/* ---------- Narrow screens: chart, then watchlist, then AI ---------- */
+
+@media (max-width: 900px) {
+  .terminal {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    width: auto;
+  }
+
+  .command {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "chart"
+      "watch"
+      "ai";
+  }
+
+  .chart-wrap {
+    min-height: 360px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats > div + div {
+    border-left: 0;
+  }
+
+  .watchlist,
+  .ai-panel {
+    border: 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .wl-list {
+    max-height: 420px;
+  }
+
+  .statusbar a {
+    margin-left: 0;
+  }
+}
