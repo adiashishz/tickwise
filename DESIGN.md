@@ -82,6 +82,16 @@ Teal and orange are used instead of green and red so the two stay distinguishabl
 
 **Status bar.** Data freshness, "paper only, no orders", keyboard hints, chart attribution.
 
+## Build status (Day 2, 4 Dec 2026)
+
+Built: top bar with command bar, watchlist, chart with volume pane and range buttons (1M 3M 6M 1Y 5Y; 6M default), stats strip, status bar, and narrow-screen stacking.
+
+Decisions made while building:
+- **Watchlist filter chips** are All / ▲ Up / ▼ Down (day's change). Typing in the command bar also filters the list; Enter opens the first match.
+- **Model bars column** is left out until Day 4, so the screen never shows empty bars that could be read as "quiet".
+- **Right panel** shows neutral dashed placeholders (no indigo) until the model (Day 4) and chat (Day 5) exist.
+- **Not built yet:** model calls row, tomorrow's usual range band, and the model card (Day 4); Ask the data (Day 5).
+
 ## Rules for building
 
 - Use real `<button>`, `<a>`, `<input>` with `<label>` elements. Touch and click targets at least 44px where practical.
