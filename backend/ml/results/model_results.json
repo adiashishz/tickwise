@@ -1,0 +1,116 @@
+{
+  "version": "v1",
+  "chosen": "random_forest",
+  "chosen_label": "Random forest",
+  "validation": {
+    "from": "2025-05-19",
+    "rows": 6175,
+    "auc": {
+      "logistic_regression": 0.5771,
+      "random_forest": 0.5883
+    }
+  },
+  "train": {
+    "rows": 46845,
+    "from": "2021-12-21",
+    "to": "2025-11-17"
+  },
+  "test": {
+    "rows": 12350,
+    "from": "2025-11-19",
+    "to": "2026-11-19",
+    "yes_share": 0.4037
+  },
+  "threshold": 0.5,
+  "scores": {
+    "Always \"no\"": {
+      "accuracy": 0.5963,
+      "precision": 0.0,
+      "recall": 0.0,
+      "yes_rate": 0.0,
+      "auc": 0.5
+    },
+    "Tomorrow like today": {
+      "accuracy": 0.5339,
+      "precision": 0.4227,
+      "recall": 0.4224,
+      "yes_rate": 0.4034,
+      "auc": 0.5159,
+      "precision_at_same_rate": 0.4227
+    },
+    "Logistic regression": {
+      "accuracy": 0.5976,
+      "precision": 0.5152,
+      "recall": 0.0546,
+      "yes_rate": 0.0428,
+      "auc": 0.5889,
+      "precision_at_same_rate": 0.4765
+    },
+    "Random forest": {
+      "accuracy": 0.6012,
+      "precision": 0.5342,
+      "recall": 0.0957,
+      "yes_rate": 0.0723,
+      "auc": 0.5908,
+      "precision_at_same_rate": 0.4821
+    }
+  },
+  "level_cutoffs": [
+    0.3713,
+    0.4324,
+    0.4886
+  ],
+  "levels_on_test": [
+    {
+      "level": 0,
+      "label": "Quiet",
+      "share_of_days": 0.388,
+      "big_move_rate": 0.3216
+    },
+    {
+      "level": 1,
+      "label": "Small chance",
+      "share_of_days": 0.2952,
+      "big_move_rate": 0.4254
+    },
+    {
+      "level": 2,
+      "label": "Possible",
+      "share_of_days": 0.2152,
+      "big_move_rate": 0.4658
+    },
+    {
+      "level": 3,
+      "label": "Likely",
+      "share_of_days": 0.1015,
+      "big_move_rate": 0.5231
+    }
+  ],
+  "input_weights": {
+    "logistic_regression": {
+      "volume_ratio": 0.0425,
+      "range_ratio": 0.1104,
+      "ret_1": -0.0299,
+      "ret_5": -0.0719,
+      "ret_20": -0.0088,
+      "vol_5": 0.0665,
+      "vol_20": -0.2863,
+      "day_of_week_0": -0.1268,
+      "day_of_week_1": -0.158,
+      "day_of_week_2": -0.0699,
+      "day_of_week_3": -0.0229,
+      "day_of_week_4": -0.0034,
+      "day_of_week_5": 0.0039
+    },
+    "random_forest": {
+      "ret_1": 0.1079,
+      "ret_5": 0.1102,
+      "ret_20": 0.091,
+      "vol_5": 0.0983,
+      "vol_20": 0.2741,
+      "volume_ratio": 0.1362,
+      "range_ratio": 0.1454,
+      "day_of_week": 0.037
+    }
+  }
+}

@@ -32,7 +32,7 @@ Chosen direction: **D, three-panel light** (structure of a classic dense termina
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-- Left panel about 280px, right panel about 340px, chart takes the rest.
+- Left panel about 300px (widened from 280 on Day 4 to fit the model column), right panel about 340px, chart takes the rest.
 - Below about 900px wide the panels stack: chart, then watchlist, then AI.
 
 ## Colours
@@ -82,15 +82,16 @@ Teal and orange are used instead of green and red so the two stay distinguishabl
 
 **Status bar.** Data freshness, "paper only, no orders", keyboard hints, chart attribution.
 
-## Build status (Day 2, 4 Dec 2026)
+## Build status (Day 4, 5 Dec 2026)
 
-Built: top bar with command bar, watchlist, chart with volume pane and range buttons (1M 3M 6M 1Y 5Y; 6M default), stats strip, status bar, and narrow-screen stacking.
+Built: top bar with command bar, watchlist with model bars, chart with volume pane and range buttons (1M 3M 6M 1Y 5Y; 6M default), stats strip, model card, status bar, and narrow-screen stacking.
 
 Decisions made while building:
 - **Watchlist filter chips** are All / ▲ Up / ▼ Down (day's change). Typing in the command bar also filters the list; Enter opens the first match.
-- **Model bars column** is left out until Day 4, so the screen never shows empty bars that could be read as "quiet".
-- **Right panel** shows neutral dashed placeholders (no indigo) until the model (Day 4) and chat (Day 5) exist.
-- **Not built yet:** model calls row, tomorrow's usual range band, and the model card (Day 4); Ask the data (Day 5).
+- **Model bar levels** come from where the probability falls among training-period scores: 0 = bottom 40% of days, 1 = 40th–70th percentile, 2 = 70th–90th, 3 = top 10%. A legend under the watchlist explains the bars.
+- **Model card** shows the verdict, the probability bar with a marker for a typical day (the test-year share of big-move days), "says nothing about direction", four of today's inputs in plain words, and a test-year table of how often a big move actually came at each level, next to the dumb-guess comparison. This is how the "honest by design" principle shows up until the chart overlays exist.
+- **Ask the data** keeps its neutral placeholder until Day 5.
+- **Deferred (not in PLAN.md's Day 4 scope):** the model calls row and the tomorrow's-usual-range band on the chart. Candidates for Week 2.
 
 ## Rules for building
 

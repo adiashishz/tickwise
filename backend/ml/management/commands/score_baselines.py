@@ -33,8 +33,8 @@ class Command(BaseCommand):
         guess_persistence = test['today_big'].tolist()
 
         results = {
-            f'Always "{"yes" if majority else "no"}"': score(y, guess_majority),
-            'Tomorrow like today': score(y, guess_persistence),
+            f'Always "{"yes" if majority else "no"}"': score(y, guess_majority, guess_majority),
+            'Tomorrow like today': score(y, guess_persistence, guess_persistence),
         }
 
         info = {

@@ -56,3 +56,17 @@ class NoLookAheadTests(SimpleTestCase):
         self.assertEqual(len(f), 60 - 21)
         self.assertTrue(pd.isna(f.iloc[-1]['target']))
         self.assertFalse(f[FEATURE_COLUMNS].isna().any().any())
+
+
+class LevelAndPrecisionTests(SimpleTestCase):
+    def test_levels_follow_cutoffs(self):
+        from ml.train import to_level
+        cutoffs = [0.3, 0.4, 0.5]
+        self.assertEqual([to_level(p, cutoffs) for p in (0.1, 0.3, 0.45, 0.5, 0.9)], [0, 1, 2, 3, 3])
+
+    def test_precision_at_rate_uses_top_scores(self):
+        from ml.train import precision_at_rate
+        y = pd.Series([True, False, True, False])
+        prob = np.array([0.9, 0.8, 0.1, 0.2])
+        self.assertEqual(precision_at_rate(y, prob, 0.5), 0.5)   # top 2: True, False
+        self.assertEqual(precision_at_rate(y, prob, 0.25), 1.0)  # top 1: True

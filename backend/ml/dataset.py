@@ -31,17 +31,25 @@ class Split:
     split_date: date
 
 
-def time_split(df: pd.DataFrame, test_days: int = TEST_DAYS) -> Split:
-    """Train on rows whose answer is known before split_date; test on rows from split_date on.
+def split_at(labelled: pd.DataFrame, split_date: date) -> Split:
+    """Rows whose answer is known before split_date go left; rows from split_date on go right.
 
-    A train row's answer comes from the NEXT day. Without care, the last train day
-    (e.g. 20 Nov) would carry an answer from 21 Nov, which is inside the test year. So
-    train rows are chosen by next_date < split_date (a one-day "embargo"); nothing the
-    model learns from touches the test year.
+    A row's answer comes from the NEXT day. Without care, the last day before the split
+    (e.g. 18 Nov) would carry an answer from 19 Nov, which is on the other side. So the
+    left side is chosen by next_date < split_date (a one-day "embargo").
     """
-    labelled = df[df['target'].notna()].copy()
-    labelled['target'] = labelled['target'].astype(bool)
-    split_date = labelled['date'].max() - timedelta(days=test_days)
-    train = labelled[labelled['next_date'] < split_date]
-    test = labelled[labelled['date'] >= split_date]
-    return Split(train=train.reset_index(drop=True), test=test.reset_index(drop=True), split_date=split_date)
+    left = labelled[labelled['next_date'] < split_date]
+    right = labelled[labelled['date'] >= split_date]
+    return Split(train=left.reset_index(drop=True), test=right.reset_index(drop=True), split_date=split_date)
+
+
+def labelled_rows(df: pd.DataFrame) -> pd.DataFrame:
+    out = df[df['target'].notna()].copy()
+    out['target'] = out['target'].astype(bool)
+    return out
+
+
+def time_split(df: pd.DataFrame, test_days: int = TEST_DAYS) -> Split:
+    """Train on everything before the final year; test on the final year."""
+    labelled = labelled_rows(df)
+    return split_at(labelled, labelled['date'].max() - timedelta(days=test_days))
