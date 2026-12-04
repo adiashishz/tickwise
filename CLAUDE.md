@@ -31,4 +31,5 @@ At the end of every working session:
 
 1. Tick the finished boxes in `PLAN.md`.
 2. Add a dated entry to `PROGRESS.md`: what was built, what Aditya learned, any decisions that differ from the plan, open questions, and what comes next.
-3. Commit and push.
+3. Commit on that day's `feature/<name>` branch: one line, lowercase, imperative (`add X; update Y`), no body, no co-author trailer. Never commit to or push `main` directly.
+4. Push, and open a PR, only when Aditya asks. Before pushing, check the remote and scan the diff for secrets and price data. No AI-tool mentions in commits, committed files, or PR text.

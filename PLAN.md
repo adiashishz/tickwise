@@ -184,9 +184,9 @@ Each day is about 2 hours: a short lesson, then building.
 
 ### Day 2: Terminal screen
 - Lesson: how the terminal's parts talk to each other
-- [ ] `/api/stocks` and `/api/candles`
-- [ ] Watchlist on the left, candlestick chart with volume on the right (lightweight-charts v5; older tutorials use a different way of adding a series)
-- [ ] TradingView attribution left visible
+- [x] `/api/stocks` and `/api/candles`
+- [x] Watchlist on the left, candlestick chart with volume on the right (lightweight-charts v5; older tutorials use a different way of adding a series)
+- [x] TradingView attribution left visible
 - **Done when:** clicking a stock in the watchlist redraws the chart
 
 ### Day 3: Model inputs
