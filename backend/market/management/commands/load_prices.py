@@ -35,7 +35,7 @@ class Command(BaseCommand):
         wide = pd.read_parquet(path)
         stocks = {s.yahoo_ticker: s for s in Stock.objects.all()}
 
-        total = 0
+        total = dropped_placeholders = removed_stale = 0
         skipped = []
         with transaction.atomic():
             for ticker, stock in sorted(stocks.items()):
@@ -50,6 +50,18 @@ class Command(BaseCommand):
                     skipped.append(stock.symbol)
                     continue
 
+                # Yahoo placeholder rows: no trades at all (volume 0) and open = high = low = close.
+                # They appear on non-trading days (e.g. all 50 stocks on 2026-01-15) and would look
+                # like perfectly calm days to the model. Days that are flat but DID trade (a stock
+                # locked at its price limit) have volume and are kept.
+                placeholder = (
+                    (df['Volume'].fillna(0) == 0)
+                    & (df['Open'] == df['High']) & (df['High'] == df['Low']) & (df['Low'] == df['Close'])
+                )
+                if placeholder.any():
+                    df = df[~placeholder]
+                    dropped_placeholders += int(placeholder.sum())
+
                 for fix in (f for f in SPLIT_FIXES if f.symbol == stock.symbol):
                     mask = df.index.date < fix.before
                     df = df.astype(float)
@@ -61,11 +73,13 @@ class Command(BaseCommand):
 
                 for cut in (c for c in HISTORY_STARTS if c.symbol == stock.symbol):
                     df = df[df.index.date >= cut.start]
-                    # Remove rows from any earlier load that predate the cut.
-                    removed, _ = Candle.objects.filter(stock=stock, date__lt=cut.start).delete()
-                    self.stdout.write(
-                        f'  Cut {cut.symbol}: history from {cut.start} ({removed} old rows removed)'
-                    )
+                    self.stdout.write(f'  Cut {cut.symbol}: history from {cut.start}')
+
+                # The table mirrors the cleaned file: remove rows from earlier loads that are no
+                # longer in it (placeholders, days before a history cut).
+                keep = set(df.index.date)
+                stale = Candle.objects.filter(stock=stock).exclude(date__in=keep)
+                removed_stale += stale.delete()[0]
 
                 candles = [
                     Candle(
@@ -95,5 +109,7 @@ class Command(BaseCommand):
             f'Loaded {total} candles for {len(stocks) - len(skipped)} stocks. '
             f'Table now has {Candle.objects.count()} rows.'
         ))
+        self.stdout.write(f'Dropped {dropped_placeholders} Yahoo placeholder rows (no trades, flat); '
+                          f'removed {removed_stale} stale rows from earlier loads.')
         if skipped:
             self.stdout.write(self.style.WARNING(f'No data in file for: {", ".join(skipped)}'))

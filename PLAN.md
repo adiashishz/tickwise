@@ -191,9 +191,9 @@ Each day is about 2 hours: a short lesson, then building.
 
 ### Day 3: Model inputs
 - Lesson: turning raw prices into something a model can learn from; why you set a dumb-guess score first
-- [ ] Notebook: compute the inputs from section 7
-- [ ] Compute the yes/no answer for every day
-- [ ] Score both dumb guesses
+- [x] Compute the inputs from section 7 (a tested module, `ml/features.py`, instead of a notebook)
+- [x] Compute the yes/no answer for every day
+- [x] Score both dumb guesses
 - **Done when:** the `features` table is filled and the dumb-guess scores are written down
 
 ### Day 4: Train and test

@@ -36,6 +36,23 @@ SPLIT_FIXES = [
 ]
 
 
+# Real trading days on which Yahoo has only a placeholder row (no trades, flat) for one
+# stock while the rest of the market traded. load_prices drops placeholders, so these show
+# up as gaps. We don't invent prices for them; check_data reports them as known, not new.
+# Found 2026-12-04 while building Day 3 features.
+KNOWN_MISSING = {
+    ('JSWSTEEL', date(2022, 9, 12)),
+    ('JSWSTEEL', date(2022, 10, 24)),
+    ('BAJAJ-AUTO', date(2024, 1, 15)),
+    ('SHRIRAMFIN', date(2024, 1, 15)),
+    ('JIOFIN', date(2024, 1, 15)),
+    ('ETERNAL', date(2024, 1, 15)),
+    ('ETERNAL', date(2025, 4, 11)),
+    ('ETERNAL', date(2025, 4, 15)),
+    ('M&M', date(2025, 9, 8)),
+}
+
+
 @dataclass(frozen=True)
 class HistoryStart:
     symbol: str
