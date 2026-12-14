@@ -631,6 +631,180 @@ kbd {
 
 /* ---------- Narrow screens: chart, then watchlist, then AI ---------- */
 
+/* ---------- Ask the data (Day 5) ---------- */
+
+.ai-block.chat-block {
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.chat-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.chat-hint {
+  color: var(--muted);
+  margin: 0;
+}
+
+.bubble-q {
+  align-self: flex-end;
+  max-width: 85%;
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--soft);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+.answer {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.answer-text {
+  margin: 0;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+
+.error-text {
+  color: var(--down);
+}
+
+.answer-meta {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* The function behind the answer, in the AI colour (DESIGN.md: "chat working"). */
+.trace,
+.working {
+  margin: 0;
+  padding: 6px 8px;
+  background: var(--ai-tint);
+  border: 1px solid var(--ai-tint-border);
+  border-radius: var(--radius);
+  color: var(--ai);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.trace-summary {
+  margin: 0;
+  font-weight: 500;
+}
+
+.trace-facts {
+  margin: 2px 0 0;
+  opacity: 0.85;
+}
+
+.trace-call {
+  margin-top: 6px;
+}
+
+.trace-call summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+.trace-call code {
+  display: block;
+  margin-top: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+
+.result-table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 11.5px;
+}
+
+.result-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--hairline);
+  padding: 3px 4px;
+}
+
+.result-table td {
+  border-bottom: 1px solid var(--soft);
+  padding: 3px 4px;
+}
+
+.result-table th:not(:first-child),
+.result-table td:not(:first-child) {
+  text-align: right;
+}
+
+.ask {
+  display: flex;
+  gap: 6px;
+}
+
+.ask input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+}
+
+.ask input:focus-visible {
+  outline: 2px solid var(--ai);
+  outline-offset: -1px;
+}
+
+.ask button {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ai);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ask button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.footnote {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
 @media (max-width: 900px) {
   .terminal {
     height: auto;

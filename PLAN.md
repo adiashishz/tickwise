@@ -205,8 +205,8 @@ Each day is about 2 hours: a short lesson, then building.
 
 ### Day 5: Chat box, part 1
 - Lesson: how an LLM uses tools instead of guessing
-- [ ] `get_price_history` and `screen_stocks` tools
-- [ ] `/api/chat` endpoint and chat panel in the UI
+- [x] `get_price_history` and `screen_stocks` tools
+- [x] `/api/chat` endpoint and chat panel in the UI
 - **Done when:** "which IT stocks fell over 3% this week?" returns a correct answer
 
 ### Day 6: Chat box, part 2
