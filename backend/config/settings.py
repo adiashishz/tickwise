@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'market',
     'ml',
+    'assistant',
 ]
 
 MIDDLEWARE = [
@@ -126,6 +127,14 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+# Chat assistant (LLM)
+# Pick the provider here; the chat code never changes. API keys are read by each SDK
+# straight from the environment (.env is loaded into it above): GEMINI_API_KEY,
+# OPENAI_API_KEY, ANTHROPIC_API_KEY. Only the chosen provider's key is needed.
+LLM_PROVIDER = env('LLM_PROVIDER', default='gemini')
+LLM_MODEL = env('LLM_MODEL', default='')  # blank = the adapter's default model
 
 
 # Email

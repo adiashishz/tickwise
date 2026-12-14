@@ -82,15 +82,15 @@ Teal and orange are used instead of green and red so the two stay distinguishabl
 
 **Status bar.** Data freshness, "paper only, no orders", keyboard hints, chart attribution.
 
-## Build status (Day 4, 5 Dec 2026)
+## Build status (Day 5, 5 Dec 2026)
 
-Built: top bar with command bar, watchlist with model bars, chart with volume pane and range buttons (1M 3M 6M 1Y 5Y; 6M default), stats strip, model card, status bar, and narrow-screen stacking.
+Built: top bar with command bar, watchlist with model bars, chart with volume pane and range buttons (1M 3M 6M 1Y 5Y; 6M default), stats strip, model card, Ask the data chat panel, status bar, and narrow-screen stacking.
 
 Decisions made while building:
 - **Watchlist filter chips** are All / ▲ Up / ▼ Down (day's change). Typing in the command bar also filters the list; Enter opens the first match.
 - **Model bar levels** come from where the probability falls among training-period scores: 0 = bottom 40% of days, 1 = 40th–70th percentile, 2 = 70th–90th, 3 = top 10%. A legend under the watchlist explains the bars.
 - **Model card** shows the verdict, the probability bar with a marker for a typical day (the test-year share of big-move days), "says nothing about direction", four of today's inputs in plain words, and a test-year table of how often a big move actually came at each level, next to the dumb-guess comparison. This is how the "honest by design" principle shows up until the chart overlays exist.
-- **Ask the data** keeps its neutral placeholder until Day 5.
+- **Ask the data** (Day 5): the question is a right-aligned `soft` bubble and the answer is plain text. Under it, one `ai`-on-`ai-tint` box per tool call. It opens with a plain-English sentence saying what was looked up ("Checked Information Technology stocks for a fall of at least 3% over the last 5 trading days. 1 match."), then the date range and the number of stocks checked. A small results table follows, on white inside the box: % columns use ▲ ▼ and colour, and prices always show two decimals. Last comes a "Show call" toggle that reveals the exact function and arguments in monospace, so the answer can still be checked. Then a muted provider · model line. While waiting, a "Working…" line in the same AI style. The input is 36px with a solid `ai` Ask button, then the footnote. Typing `/question` in the command bar and pressing Enter asks it in this panel. Errors (no key, provider down) show as the answer text in `down`.
 - **Deferred (not in PLAN.md's Day 4 scope):** the model calls row and the tomorrow's-usual-range band on the chart. Candidates for Week 2.
 
 ## Rules for building

@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import ChatPanel, { type ChatMessage } from "@/components/ChatPanel";
 import ModelCard from "@/components/ModelCard";
 import PriceChart, { type Range } from "@/components/PriceChart";
 import Watchlist, { type Filter } from "@/components/Watchlist";
 import {
+  askChat,
   fetchCandles,
   fetchPredictions,
   fetchStocks,
@@ -49,7 +51,25 @@ export default function Terminal() {
   const [query, setQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [preds, setPreds] = useState<PredictionsResponse | null>(null);
+  const [chat, setChat] = useState<ChatMessage[]>([]);
+  const [asking, setAsking] = useState(false);
   const commandRef = useRef<HTMLInputElement>(null);
+
+  // One question at a time. Earlier turns go along as plain text so follow-ups work;
+  // the model still has to call a tool again for any number (see assistant/agent.py).
+  const ask = useCallback(
+    (question: string) => {
+      if (asking) return;
+      const history = chat.filter((m) => !(m.role === "assistant" && m.error)).map((m) => ({ role: m.role, text: m.text }));
+      setChat((c) => [...c, { role: "user", text: question }]);
+      setAsking(true);
+      askChat(question, history)
+        .then((r) => setChat((c) => [...c, { role: "assistant", text: r.answer, result: r }]))
+        .catch((e: Error) => setChat((c) => [...c, { role: "assistant", text: e.message, error: true }]))
+        .finally(() => setAsking(false));
+    },
+    [asking, chat],
+  );
 
   // Watchlist, once.
   useEffect(() => {
@@ -133,8 +153,18 @@ export default function Terminal() {
 
   function onCommandKey(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Enter") {
+      if (query.startsWith("/")) {
+        // "/question" from the command bar goes to the chat panel.
+        const question = query.slice(1).trim();
+        if (question && !asking) {
+          ask(question);
+          setQuery("");
+          commandRef.current?.blur();
+        }
+        return;
+      }
       const q = query.trim().toUpperCase();
-      if (!q || q.startsWith("/")) return;
+      if (!q) return;
       const hit = stocks.find((r) => r.symbol === q) ?? visible[0];
       if (hit) {
         setSelected(hit.symbol);
@@ -156,7 +186,7 @@ export default function Terminal() {
   const stats = latestStats(candles);
   const change = fmtChange(row?.change ?? null, row?.change_pct ?? null);
   const asOf = stocks.reduce<string | null>((m, r) => (r.last_date && (!m || r.last_date > m) ? r.last_date : m), null);
-  const asking = query.startsWith("/");
+  const typingQuestion = query.startsWith("/");
 
   return (
     <div className="terminal">
@@ -182,9 +212,9 @@ export default function Terminal() {
         <span className="index-name">NIFTY 50</span>
         <span className="asof">{fmtDate(asOf)}</span>
       </header>
-      {asking && (
+      {typingQuestion && (
         <p className="command-note" role="status">
-          Asking questions arrives on Day 5. Press Esc to go back.
+          Type a question and press Enter to ask. The answer appears under Ask the data. Esc to cancel.
         </p>
       )}
 
@@ -259,9 +289,9 @@ export default function Terminal() {
             <h2 className="label">Model · Next trading day</h2>
             <ModelCard pred={selected ? (predBySymbol[selected] ?? null) : null} model={preds?.model ?? null} />
           </section>
-          <section className="ai-block">
+          <section className="ai-block chat-block">
             <h2 className="label">Ask the data</h2>
-            <p className="placeholder">Questions answered from this project&apos;s data arrive on Day 5.</p>
+            <ChatPanel messages={chat} busy={asking} onAsk={ask} />
           </section>
         </aside>
       </main>

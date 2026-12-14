@@ -62,5 +62,46 @@ export const fetchStocks = (signal?: AbortSignal) => getJson<StockRow[]>("/api/s
 export const fetchPredictions = (signal?: AbortSignal) =>
   getJson<PredictionsResponse>("/api/predictions", signal);
 
-export const fetchCandles =(symbol: string, signal?: AbortSignal) =>
+export const fetchCandles = (symbol: string, signal?: AbortSignal) =>
   getJson<CandleResponse>(`/api/candles?symbol=${encodeURIComponent(symbol)}`, signal);
+
+// ---------- Chat (Day 5) ----------
+
+export type ToolTable = { columns: string[]; rows: (string | number | null)[][] };
+
+export type ToolUse = {
+  summary: string; // what the lookup did, in plain English
+  tool: string;
+  args: Record<string, unknown>;
+  ok: boolean;
+  error: string | null;
+  date_range: { from: string; to: string } | null;
+  stocks_checked: number | null;
+  table: ToolTable | null;
+};
+
+export type ChatAnswer = {
+  answer: string;
+  tools_used: ToolUse[];
+  provider: string;
+  model: string;
+  stop: string;
+};
+
+export type ChatTurn = { role: "user" | "assistant"; text: string };
+
+export async function askChat(question: string, history: ChatTurn[], signal?: AbortSignal): Promise<ChatAnswer> {
+  const res = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ question, history }),
+    signal,
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    // 503: no API key for the chosen provider; 502: the provider failed; 400: bad question.
+    const msg = body?.error ?? body?.question?.[0] ?? `Chat failed (${res.status})`;
+    throw new Error(msg);
+  }
+  return body as ChatAnswer;
+}
